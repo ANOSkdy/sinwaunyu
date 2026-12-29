@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { preparePublicPage } from "@/lib/public-rendering";
 import { getAllNews } from "@/lib/content";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export default async function NewsPage() {
+  await preparePublicPage();
   const news = await getAllNews();
 
   return (

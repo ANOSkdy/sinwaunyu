@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { preparePublicPage } from "@/lib/public-rendering";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { getLatestNews, getVehicles, getAttachmentUrl } from "@/lib/content";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const serviceCards = [
   {
@@ -24,6 +25,7 @@ const serviceCards = [
 ];
 
 export default async function HomePage() {
+  await preparePublicPage();
   const [news, vehicles] = await Promise.all([
     getLatestNews(5),
     getVehicles(2),
