@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeroVideo } from "@/components/home/HeroVideo";
 import { getLatestNews, getVehicles, getAttachmentUrl } from "@/lib/content";
 
 export const runtime = "nodejs";
@@ -31,14 +32,7 @@ export default async function HomePage() {
   return (
     <div className="bg-[#f5f5f3] pb-20 text-slate-950">
       <section className="relative h-[72vh] min-h-[440px] w-full overflow-hidden bg-slate-900 md:h-[86vh] md:min-h-[560px]">
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          src="/videos/tatsuwa-hero.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-        />
+        <HeroVideo />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0f2619]/85 via-black/35 to-black/20" />
 
         <div className="relative z-10 flex h-full items-center">
