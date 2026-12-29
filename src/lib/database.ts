@@ -2,8 +2,10 @@ import "server-only";
 
 import {
   neon,
+  neonConfig,
   type NeonQueryFunction,
 } from "@neondatabase/serverless";
+import { fetch as fetchFromNeon } from "undici";
 
 const EXPECTED_SITE_KEY = "sinwa";
 
@@ -22,6 +24,9 @@ function getClient(): SqlClient {
     throw new Error("DATABASE_URL is not configured.");
   }
 
+  // Next's patched fetch persists even Neon POSTs across builds. Always check
+  // the live tenant and its public views when generating a new page.
+  neonConfig.fetchFunction = fetchFromNeon;
   client = neon(connectionString);
   return client;
 }
