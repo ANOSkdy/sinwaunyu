@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { preparePublicPage } from "@/lib/public-rendering";
 import { getCompanyProfile } from "@/lib/content";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const serviceCards = [
   {
@@ -29,6 +30,7 @@ const serviceCards = [
 ];
 
 export default async function CompanyPage() {
+  await preparePublicPage();
   const record = await getCompanyProfile();
   const fields = record?.fields ?? {};
 

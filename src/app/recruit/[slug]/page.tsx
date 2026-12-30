@@ -1,9 +1,16 @@
 import Link from "next/link";
+import { preparePublicPage } from "@/lib/public-rendering";
 import { notFound } from "next/navigation";
 import { getRecruitBySlug } from "@/lib/content";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+export const dynamicParams = true;
+
+// An empty list enables on-demand SSG. Omit the generator in dynamic mode.
+export const generateStaticParams = process.env.SINWA_ISR_ENABLED === "1"
+  ? async (): Promise<{ slug: string }[]> => []
+  : undefined;
 
 type RecruitDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -12,6 +19,7 @@ type RecruitDetailPageProps = {
 export default async function RecruitDetailPage({
   params,
 }: RecruitDetailPageProps) {
+  await preparePublicPage();
   const { slug } = await params;
 
   const record = await getRecruitBySlug(slug);

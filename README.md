@@ -1,4 +1,17 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 辰和運輸 公式サイト
+
+Node.js 24、pnpm 11 で確認しています。サーバー用の `DATABASE_URL` は辰和専用の公開ビュー読み取り・問い合わせ受付ロールを使用します。開発とPreviewでは必ずテスト専用DBを指定してください。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm start
+```
+
+公開ページは既定で動的配信です。CMSの実送信を確認するまで `SINWA_ISR_ENABLED` を有効にしないでください。[更新通知・動画・ISRの運用手順と検証結果](docs/public-site-operations.md) を参照してください。
 
 ## Getting Started
 
@@ -17,8 +30,6 @@ bun dev
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
 

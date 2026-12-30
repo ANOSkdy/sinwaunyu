@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { preparePublicPage } from "@/lib/public-rendering";
 import type { Metadata } from "next";
 import { getRentalForklifts } from "@/lib/content";
 import type { RentalForkliftFields } from "@/lib/content";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "フォークリフトレンタル | 株式会社辰和運輸",
@@ -114,6 +115,7 @@ async function getDisplayForklifts(): Promise<RentalForklift[]> {
 }
 
 export default async function RentalPage() {
+  await preparePublicPage();
   const forklifts = await getDisplayForklifts();
 
   return (

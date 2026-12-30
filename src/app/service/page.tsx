@@ -1,7 +1,8 @@
 import { getVehicles, getAttachmentUrl } from "@/lib/content";
+import { preparePublicPage } from "@/lib/public-rendering";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const fleetHighlights = [
   "一般貨物輸送",
@@ -44,6 +45,7 @@ function getFallbackIcon(label: string) {
 }
 
 export default async function ServicePage() {
+  await preparePublicPage();
   const vehicles = await getVehicles(60);
 
   return (

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { preparePublicPage } from "@/lib/public-rendering";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -6,7 +7,13 @@ import remarkGfm from "remark-gfm";
 import { getNewsBySlug } from "@/lib/content";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+export const dynamicParams = true;
+
+// An empty list enables on-demand SSG. Omit the generator in dynamic mode.
+export const generateStaticParams = process.env.SINWA_ISR_ENABLED === "1"
+  ? async (): Promise<{ slug: string }[]> => []
+  : undefined;
 
 type NewsDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -18,6 +25,7 @@ type HeroAttachment = {
 };
 
 export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
+  await preparePublicPage();
   const { slug } = await params;
 
   const record = await getNewsBySlug(slug);

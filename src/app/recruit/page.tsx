@@ -1,12 +1,14 @@
 import Link from "next/link";
+import { preparePublicPage } from "@/lib/public-rendering";
 import { getActiveRecruitPositions } from "@/lib/content";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const recruitHighlights = ["安全第一", "地域密着", "資格を活かせる", "チームで支える運行"];
 
 export default async function RecruitPage() {
+  await preparePublicPage();
   const positions = await getActiveRecruitPositions(50);
 
   return (
